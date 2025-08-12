@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Media Blur Pro",
+  "version": "1.0.0",
+  "description": "Blur images and videos with smart controls and whitelisting",
+  "permissions": ["storage", "activeTab", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "commands": {
+    "toggle-blur": {
+      "suggested_key": {
+        "default": "Alt+K"
+      },
+      "description": "Toggle blur for current tab"
+    }
+  }
+}

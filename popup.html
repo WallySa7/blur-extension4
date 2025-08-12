@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Media Blur Pro</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 340px;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: #fff;
+      }
+
+      .container {
+        padding: 20px;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 25px;
+      }
+
+      .header h1 {
+        font-size: 22px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .header .icon {
+        width: 28px;
+        height: 28px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .status {
+        font-size: 12px;
+        opacity: 0.9;
+        padding: 4px 12px;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 12px;
+        display: inline-block;
+      }
+
+      .control-group {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 16px;
+        margin-bottom: 16px;
+        backdrop-filter: blur(10px);
+      }
+
+      .control-group:last-child {
+        margin-bottom: 0;
+      }
+
+      .control-label {
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 8px;
+        opacity: 0.95;
+      }
+
+      .toggle-container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+
+      .toggle-container:last-child {
+        margin-bottom: 0;
+      }
+
+      .toggle-label {
+        font-size: 14px;
+        flex: 1;
+      }
+
+      .toggle-switch {
+        position: relative;
+        width: 48px;
+        height: 26px;
+        background: rgba(255, 255, 255, 0.25);
+        border-radius: 13px;
+        cursor: pointer;
+        transition: background 0.3s;
+      }
+
+      .toggle-switch input {
+        display: none;
+      }
+
+      .toggle-switch .slider {
+        position: absolute;
+        top: 3px;
+        left: 3px;
+        width: 20px;
+        height: 20px;
+        background: white;
+        border-radius: 50%;
+        transition: transform 0.3s;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      }
+
+      .toggle-switch input:checked ~ .slider {
+        transform: translateX(22px);
+      }
+
+      .toggle-switch input:checked ~ .toggle-bg {
+        background: rgba(76, 217, 100, 0.9);
+      }
+
+      .toggle-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: 13px;
+        transition: background 0.3s;
+      }
+
+      .slider-container {
+        margin-top: 12px;
+      }
+
+      .slider-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+
+      .slider-value {
+        font-size: 14px;
+        font-weight: 600;
+        padding: 2px 8px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+      }
+
+      .slider {
+        width: 100%;
+        height: 6px;
+        border-radius: 3px;
+        background: rgba(255, 255, 255, 0.25);
+        outline: none;
+        -webkit-appearance: none;
+        appearance: none;
+      }
+
+      .slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: white;
+        cursor: pointer;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        transition: transform 0.2s;
+      }
+
+      .slider::-webkit-slider-thumb:hover {
+        transform: scale(1.1);
+      }
+
+      .button {
+        width: 100%;
+        padding: 12px;
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        color: white;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s;
+        backdrop-filter: blur(10px);
+        margin-bottom: 10px;
+      }
+
+      .button:last-child {
+        margin-bottom: 0;
+      }
+
+      .button:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: translateY(-1px);
+      }
+
+      .button:active {
+        transform: translateY(0);
+      }
+
+      .button.primary {
+        background: rgba(76, 217, 100, 0.3);
+        border-color: rgba(76, 217, 100, 0.5);
+      }
+
+      .button.primary:hover {
+        background: rgba(76, 217, 100, 0.4);
+      }
+
+      .whitelist-section {
+        max-height: 150px;
+        overflow-y: auto;
+        margin-top: 12px;
+      }
+
+      .whitelist-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 6px;
+        margin-bottom: 6px;
+        font-size: 13px;
+      }
+
+      .whitelist-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .remove-btn {
+        background: rgba(255, 59, 48, 0.3);
+        border: none;
+        color: white;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 11px;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .remove-btn:hover {
+        background: rgba(255, 59, 48, 0.5);
+      }
+
+      .shortcut-hint {
+        text-align: center;
+        font-size: 12px;
+        opacity: 0.8;
+        padding: 10px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        margin-top: 16px;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 20px;
+        font-size: 13px;
+        opacity: 0.7;
+      }
+
+      /* Scrollbar styles */
+      .whitelist-section::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      .whitelist-section::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 3px;
+      }
+
+      .whitelist-section::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 3px;
+      }
+
+      .whitelist-section::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.4);
+      }
+
+      /* Loading state */
+      .loading {
+        opacity: 0.5;
+        pointer-events: none;
+      }
+
+      /* Success animation */
+      @keyframes success {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .success {
+        animation: success 0.3s ease;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>
+          <div class="icon">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+          </div>
+          Media Blur Pro
+        </h1>
+        <span class="status" id="status">Active</span>
+      </div>
+
+      <div class="control-group">
+        <div class="toggle-container">
+          <span class="toggle-label">Enable Blur</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="enableToggle" checked />
+            <div class="toggle-bg"></div>
+            <div class="slider"></div>
+          </label>
+        </div>
+
+        <div class="toggle-container">
+          <span class="toggle-label">Skip Logos & Icons</span>
+          <label class="toggle-switch">
+            <input type="checkbox" id="skipLogosToggle" />
+            <div class="toggle-bg"></div>
+            <div class="slider"></div>
+          </label>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="slider-container">
+          <div class="slider-header">
+            <span class="control-label">Blur Intensity</span>
+            <span class="slider-value" id="intensityValue">20px</span>
+          </div>
+          <input
+            type="range"
+            class="slider"
+            id="intensitySlider"
+            min="0"
+            max="100"
+            value="20"
+          />
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">Quick Actions</div>
+        <button class="button primary" id="addCurrentDomain">
+          Add Current Domain to Whitelist
+        </button>
+        <div
+          class="current-domain"
+          id="currentDomain"
+          style="
+            font-size: 11px;
+            opacity: 0.8;
+            text-align: center;
+            margin-top: 8px;
+          "
+        ></div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">Whitelisted Domains</div>
+        <div class="whitelist-section" id="whitelistSection">
+          <div class="empty-state">No whitelisted domains yet</div>
+        </div>
+      </div>
+
+      <div class="shortcut-hint">
+        💡 Press <strong>Alt + K</strong> to toggle blur on current tab
+      </div>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,99 @@
+/* Styles for Media Blur Pro Extension */
+
+/* Hover button for unblurring media */
+.media-blur-hover-button {
+  position: fixed !important;
+  width: 40px !important;
+  height: 40px !important;
+  background: rgba(0, 0, 0, 0.8) !important;
+  backdrop-filter: blur(10px) !important;
+  border-radius: 50% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  z-index: 999999 !important;
+  color: white !important;
+  transition: all 0.2s ease !important;
+  border: 2px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  pointer-events: all !important;
+  animation: fadeIn 0.2s ease !important;
+}
+
+.media-blur-hover-button:hover {
+  background: rgba(0, 0, 0, 0.9) !important;
+  transform: scale(1.1) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4) !important;
+}
+
+.media-blur-hover-button:active {
+  transform: scale(0.95) !important;
+}
+
+.media-blur-hover-button svg {
+  width: 20px !important;
+  height: 20px !important;
+  stroke: white !important;
+  fill: none !important;
+  stroke-width: 2 !important;
+}
+
+/* Animation for button appearance */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Ensure blurred media maintains its original dimensions */
+.media-blur-processed {
+  image-rendering: auto !important;
+}
+
+/* Unblurred media class */
+.media-blur-unblurred {
+  filter: none !important;
+}
+
+/* Performance optimization for blur effect */
+img.media-blur-processed,
+video.media-blur-processed {
+  will-change: filter;
+}
+
+/* Ensure hover button stays above other elements */
+.media-blur-hover-button {
+  isolation: isolate !important;
+}
+
+/* Prevent layout shift when applying blur */
+img,
+video,
+picture {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Smooth transition for blur changes */
+.media-blur-processed {
+  transition: filter 0.3s ease !important;
+}
+
+/* Prevent hover button from interfering with page scrolling */
+body {
+  position: relative;
+}
+
+/* Ensure compatibility with lazy-loaded images */
+img[data-src]:not([src]),
+img[data-lazy-src]:not([src]) {
+  min-height: 1px;
+  min-width: 1px;
+}
